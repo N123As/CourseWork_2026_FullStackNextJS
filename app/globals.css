@@ -24,3 +24,26 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes fsfGradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.fsf-gradient-bar {
+  background-size: 220% 220%;
+  animation: fsfGradientMove 4s ease infinite;
+}
+
+.fsf-glow {
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.25);
+}
