@@ -19,8 +19,8 @@ export default function DashboardError({
         </h1>
 
         <p className="mt-3 text-slate-300">
-          Під час завантаження dashboard сталася помилка. Спробуйте повторити
-          дію або оновити сторінку.
+          під час завантаження dashboard сталася помилка спробуйте повторити
+          дію або оновити сторінку
         </p>
 
         <p className="mt-4 rounded-xl border border-slate-800 bg-slate-950 p-3 text-left text-sm text-slate-400">

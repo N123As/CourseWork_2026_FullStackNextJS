@@ -98,7 +98,7 @@ export default async function EntriesPage({ searchParams }: EntriesPageProps) {
                 </span>
               </div>
 
-              <div className="flex flex-wrap gap-2 text-sm">
+              <div className="flex flex-wrap items-center gap-2 text-sm">
                 <span className="rounded-full bg-blue-500/10 px-3 py-1 text-blue-200">
                   Настрій: {entry.mood_level}/10
                 </span>
@@ -112,7 +112,6 @@ export default async function EntriesPage({ searchParams }: EntriesPageProps) {
             </div>
 
             <p className="mt-4 text-slate-300">{entry.note}</p>
-
             {entry.detected_keywords && (
               <p className="mt-3 text-sm text-slate-400">
                 Виявлені ключові слова: {entry.detected_keywords}
@@ -135,7 +134,6 @@ export default async function EntriesPage({ searchParams }: EntriesPageProps) {
 
               <form action={deleteMoodEntry}>
                 <input type="hidden" name="id" value={entry.id} />
-
                 <button
                   type="submit"
                   className="rounded-lg border border-red-800 px-4 py-2 text-sm text-red-300 hover:bg-red-950"

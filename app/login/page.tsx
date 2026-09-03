@@ -8,14 +8,14 @@ export default function LoginPage() {
         <h1 className="text-3xl font-bold">Вхід у систему</h1>
 
         <p className="mt-2 text-sm text-slate-400">
-          Увійдіть, щоб переглядати власні записи настрою та завдання.
+          Увійдіть, щоб переглядати власні записи настрою та завдання 
         </p>
 
         <form action={loginUser} className="mt-8 space-y-5">
           <div>
             <label className="text-sm text-slate-300" htmlFor="email">
               Email
-            </label>
+            </label>   
 
             <input
               id="email"
@@ -25,7 +25,7 @@ export default function LoginPage() {
               placeholder="student@zhytometr.test"
               className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-blue-400"
             />
-          </div>
+          </div> 
 
           <div>
             <label className="text-sm text-slate-300" htmlFor="password">

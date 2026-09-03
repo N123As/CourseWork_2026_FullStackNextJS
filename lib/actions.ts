@@ -13,7 +13,8 @@ import { requireUser } from "@/lib/session";
 function getNumberValue(formData: FormData, key: string) {
   const value = Number(formData.get(key));
 
-  if (Number.isNaN(value)) {
+  if (Number.isNaN(value))
+    {
     return 0;
   }
 
@@ -271,15 +272,14 @@ export async function registerUser(formData: FormData) {
   const password = getTextValue(formData, "password");
 
   if (!name) {
-    throw new Error("Ім'я є обов'язковим.");
+    throw new Error("Ім'я є обов'язковим");
   }
-
   if (!email) {
-    throw new Error("Email є обов'язковим.");
+    throw new Error("Email є обов'язковим");
   }
 
   if (!password || password.length < 6) {
-    throw new Error("Пароль має містити щонайменше 6 символів.");
+    throw new Error("Пароль має містити щонайменше 6 символів");
   }
 
   const [existingUsers] = await db.query<any[]>(
@@ -288,7 +288,7 @@ export async function registerUser(formData: FormData) {
   );
 
   if (existingUsers[0]) {
-    throw new Error("Користувач із таким email вже існує.");
+    throw new Error("Користувач із таким email вже існує");
   }
 
   const passwordHash = await bcrypt.hash(password, 10);
@@ -317,11 +317,11 @@ export async function loginUser(formData: FormData) {
   const password = getTextValue(formData, "password");
 
   if (!email) {
-    throw new Error("Email є обов'язковим.");
+    throw new Error("Email є обов'язковим");
   }
 
   if (!password) {
-    throw new Error("Пароль є обов'язковим.");
+    throw new Error("Пароль є обов'язковим");
   }
 
   const [users] = await db.query<any[]>(
@@ -337,23 +337,23 @@ export async function loginUser(formData: FormData) {
   const user = users[0];
 
   if (!user) {
-    throw new Error("Користувача з таким email не знайдено.");
+    throw new Error("Користувача з таким email не знайдено");
   }
 
   const isPasswordValid = await bcrypt.compare(password, user.password_hash);
 
   if (!isPasswordValid) {
-    throw new Error("Невірний пароль.");
+    throw new Error("Невірний пароль");
   }
 
   const cookieStore = await cookies();
 
-  cookieStore.set("user_id", String(user.id), {
+  cookieStore.set("user_id", String(user.id),{
     httpOnly: true,
     sameSite: "lax",
     secure: false,
     path: "/",
-    maxAge: 60 * 60 * 24 * 7,
+    maxAge: 60 *60* 24* 7,
   });
 
   redirect("/dashboard");

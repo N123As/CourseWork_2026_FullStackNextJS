@@ -29,13 +29,13 @@ export function AppSidebar() {
         ))}
       </nav>
 
-      <div className="mt-10 rounded-2xl border border-slate-800 bg-slate-900 p-4">
+      {/*<div className="mt-10 rounded-2xl border border-slate-800 bg-slate-900 p-4">
         <p className="text-sm text-slate-400">Статус</p>
         <p className="mt-1 font-semibold text-emerald-300">Демо-режим</p>
         <p className="mt-2 text-xs text-slate-500">
-          дані поки тестові
+          для показа для звіту
         </p>
-      </div>
+      </div>*/}
       <form action={logoutUser} className="mt-6">
         <button
           type="submit"
